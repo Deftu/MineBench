@@ -1,0 +1,441 @@
+public final class dev/deftu/minebench/api/Availability {
+	public static final field Companion Ldev/deftu/minebench/api/Availability$Companion;
+	public static final fun available ()Ldev/deftu/minebench/api/Availability;
+	public final fun getReason ()Ljava/lang/String;
+	public final fun isAvailable ()Z
+	public static final fun unavailable (Ljava/lang/String;)Ldev/deftu/minebench/api/Availability;
+}
+
+public final class dev/deftu/minebench/api/Availability$Companion {
+	public final fun available ()Ldev/deftu/minebench/api/Availability;
+	public final fun unavailable (Ljava/lang/String;)Ldev/deftu/minebench/api/Availability;
+}
+
+public abstract interface class dev/deftu/minebench/api/AvailabilityCheck {
+	public abstract fun check ()Ldev/deftu/minebench/api/Availability;
+}
+
+public abstract interface class dev/deftu/minebench/api/BenchmarkCase {
+	public static final field Companion Ldev/deftu/minebench/api/BenchmarkCase$Companion;
+	public fun availability ()Ldev/deftu/minebench/api/Availability;
+	public static fun builder (Ljava/lang/String;Ljava/lang/String;)Ldev/deftu/minebench/api/BenchmarkCase$Builder;
+	public fun cleanup (Ldev/deftu/minebench/api/CaseContext;)V
+	public abstract fun getId ()Ljava/lang/String;
+	public abstract fun getName ()Ljava/lang/String;
+	public fun getRequiredMods ()Ljava/util/Set;
+	public abstract fun getScene ()Ldev/deftu/minebench/api/Scene;
+	public fun getSettings ()Ldev/deftu/minebench/api/CaseSettings;
+	public fun getTiming ()Ldev/deftu/minebench/api/CaseTiming;
+	public fun isReady (Ldev/deftu/minebench/api/CaseContext;)Z
+	public fun onFrame (Ldev/deftu/minebench/api/CaseContext;)V
+	public fun setup (Ldev/deftu/minebench/api/CaseContext;)V
+}
+
+public final class dev/deftu/minebench/api/BenchmarkCase$Builder {
+	public final fun availability (Ldev/deftu/minebench/api/AvailabilityCheck;)Ldev/deftu/minebench/api/BenchmarkCase$Builder;
+	public final fun build ()Ldev/deftu/minebench/api/BenchmarkCase;
+	public final fun cleanup (Ldev/deftu/minebench/api/CaseCallback;)Ldev/deftu/minebench/api/BenchmarkCase$Builder;
+	public final fun onFrame (Ldev/deftu/minebench/api/CaseCallback;)Ldev/deftu/minebench/api/BenchmarkCase$Builder;
+	public final fun ready (Ldev/deftu/minebench/api/ReadyCheck;)Ldev/deftu/minebench/api/BenchmarkCase$Builder;
+	public final fun requiresMod (Ljava/lang/String;)Ldev/deftu/minebench/api/BenchmarkCase$Builder;
+	public final fun scene (Ldev/deftu/minebench/api/Scene;)Ldev/deftu/minebench/api/BenchmarkCase$Builder;
+	public final fun settings (Ldev/deftu/minebench/api/CaseSettings;)Ldev/deftu/minebench/api/BenchmarkCase$Builder;
+	public final fun setup (Ldev/deftu/minebench/api/CaseCallback;)Ldev/deftu/minebench/api/BenchmarkCase$Builder;
+	public final fun timing (Ldev/deftu/minebench/api/CaseTiming;)Ldev/deftu/minebench/api/BenchmarkCase$Builder;
+}
+
+public final class dev/deftu/minebench/api/BenchmarkCase$Companion {
+	public final fun builder (Ljava/lang/String;Ljava/lang/String;)Ldev/deftu/minebench/api/BenchmarkCase$Builder;
+}
+
+public final class dev/deftu/minebench/api/BenchmarkCase$DefaultImpls {
+	public static fun availability (Ldev/deftu/minebench/api/BenchmarkCase;)Ldev/deftu/minebench/api/Availability;
+	public static fun cleanup (Ldev/deftu/minebench/api/BenchmarkCase;Ldev/deftu/minebench/api/CaseContext;)V
+	public static fun getRequiredMods (Ldev/deftu/minebench/api/BenchmarkCase;)Ljava/util/Set;
+	public static fun getSettings (Ldev/deftu/minebench/api/BenchmarkCase;)Ldev/deftu/minebench/api/CaseSettings;
+	public static fun getTiming (Ldev/deftu/minebench/api/BenchmarkCase;)Ldev/deftu/minebench/api/CaseTiming;
+	public static fun isReady (Ldev/deftu/minebench/api/BenchmarkCase;Ldev/deftu/minebench/api/CaseContext;)Z
+	public static fun onFrame (Ldev/deftu/minebench/api/BenchmarkCase;Ldev/deftu/minebench/api/CaseContext;)V
+	public static fun setup (Ldev/deftu/minebench/api/BenchmarkCase;Ldev/deftu/minebench/api/CaseContext;)V
+}
+
+public abstract interface class dev/deftu/minebench/api/BenchmarkControl {
+	public static final field Companion Ldev/deftu/minebench/api/BenchmarkControl$Companion;
+	public abstract fun cancel ()V
+	public static fun get ()Ldev/deftu/minebench/api/BenchmarkControl;
+	public static fun install (Ldev/deftu/minebench/api/BenchmarkControl;)V
+	public abstract fun openScreen ()V
+	public abstract fun start (Ljava/lang/String;Ldev/deftu/minebench/api/RunRequest;)Ljava/lang/String;
+}
+
+public final class dev/deftu/minebench/api/BenchmarkControl$Companion {
+	public final fun get ()Ldev/deftu/minebench/api/BenchmarkControl;
+	public final fun install (Ldev/deftu/minebench/api/BenchmarkControl;)V
+}
+
+public abstract interface class dev/deftu/minebench/api/BenchmarkListener {
+	public fun onCaseFinished (Ldev/deftu/minebench/api/CaseReport;)V
+	public fun onSuiteFinished (Ldev/deftu/minebench/api/SuiteReport;)V
+	public fun onSuiteStarted (Ljava/lang/String;)V
+}
+
+public final class dev/deftu/minebench/api/BenchmarkListener$DefaultImpls {
+	public static fun onCaseFinished (Ldev/deftu/minebench/api/BenchmarkListener;Ldev/deftu/minebench/api/CaseReport;)V
+	public static fun onSuiteFinished (Ldev/deftu/minebench/api/BenchmarkListener;Ldev/deftu/minebench/api/SuiteReport;)V
+	public static fun onSuiteStarted (Ldev/deftu/minebench/api/BenchmarkListener;Ljava/lang/String;)V
+}
+
+public final class dev/deftu/minebench/api/BenchmarkPhase : java/lang/Enum {
+	public static final field CLEANUP Ldev/deftu/minebench/api/BenchmarkPhase;
+	public static final field IDLE Ldev/deftu/minebench/api/BenchmarkPhase;
+	public static final field MEASURING Ldev/deftu/minebench/api/BenchmarkPhase;
+	public static final field SETUP Ldev/deftu/minebench/api/BenchmarkPhase;
+	public static final field WARM_UP Ldev/deftu/minebench/api/BenchmarkPhase;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/deftu/minebench/api/BenchmarkPhase;
+	public static fun values ()[Ldev/deftu/minebench/api/BenchmarkPhase;
+}
+
+public final class dev/deftu/minebench/api/BenchmarkStatus {
+	public static final field INSTANCE Ldev/deftu/minebench/api/BenchmarkStatus;
+	public static final fun getPhase ()Ldev/deftu/minebench/api/BenchmarkPhase;
+	public static final fun isMeasuring ()Z
+	public static final fun isRunning ()Z
+	public static final fun update (Ldev/deftu/minebench/api/BenchmarkPhase;)V
+}
+
+public final class dev/deftu/minebench/api/BenchmarkSuite {
+	public static final field Companion Ldev/deftu/minebench/api/BenchmarkSuite$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V
+	public static final fun builder (Ljava/lang/String;Ljava/lang/String;)Ldev/deftu/minebench/api/BenchmarkSuite$Builder;
+	public final fun getCases ()Ljava/util/List;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getReferenceCase ()Ljava/lang/String;
+}
+
+public final class dev/deftu/minebench/api/BenchmarkSuite$Builder {
+	public final fun addCase (Ldev/deftu/minebench/api/BenchmarkCase;)Ldev/deftu/minebench/api/BenchmarkSuite$Builder;
+	public final fun build ()Ldev/deftu/minebench/api/BenchmarkSuite;
+	public final fun description (Ljava/lang/String;)Ldev/deftu/minebench/api/BenchmarkSuite$Builder;
+	public final fun reference (Ljava/lang/String;)Ldev/deftu/minebench/api/BenchmarkSuite$Builder;
+}
+
+public final class dev/deftu/minebench/api/BenchmarkSuite$Companion {
+	public final fun builder (Ljava/lang/String;Ljava/lang/String;)Ldev/deftu/minebench/api/BenchmarkSuite$Builder;
+}
+
+public final class dev/deftu/minebench/api/CameraPath {
+	public static final field Companion Ldev/deftu/minebench/api/CameraPath$Companion;
+	public static final fun builder ()Ldev/deftu/minebench/api/CameraPath$Builder;
+	public final fun getKeyframes ()Ljava/util/List;
+}
+
+public final class dev/deftu/minebench/api/CameraPath$Builder {
+	public final fun build ()Ldev/deftu/minebench/api/CameraPath;
+	public final fun keyframe (DDDDFF)Ldev/deftu/minebench/api/CameraPath$Builder;
+	public final fun keyframe (DLdev/deftu/minebench/api/CameraPosition;)Ldev/deftu/minebench/api/CameraPath$Builder;
+}
+
+public final class dev/deftu/minebench/api/CameraPath$Companion {
+	public final fun builder ()Ldev/deftu/minebench/api/CameraPath$Builder;
+}
+
+public final class dev/deftu/minebench/api/CameraPath$Keyframe {
+	public fun <init> (DLdev/deftu/minebench/api/CameraPosition;)V
+	public final fun getPosition ()Ldev/deftu/minebench/api/CameraPosition;
+	public final fun getSeconds ()D
+}
+
+public final class dev/deftu/minebench/api/CameraPosition {
+	public fun <init> (DDDFF)V
+	public final fun getPitch ()F
+	public final fun getX ()D
+	public final fun getY ()D
+	public final fun getYaw ()F
+	public final fun getZ ()D
+}
+
+public abstract interface class dev/deftu/minebench/api/CaseCallback {
+	public abstract fun run (Ldev/deftu/minebench/api/CaseContext;)V
+}
+
+public abstract interface class dev/deftu/minebench/api/CaseContext {
+	public abstract fun cpuTimer (Ljava/lang/String;Ljava/lang/String;)Ldev/deftu/minebench/api/FrameTimer;
+	public abstract fun fail (Ljava/lang/String;)V
+	public abstract fun getCaseId ()Ljava/lang/String;
+	public abstract fun getRepeat ()I
+	public abstract fun getSuiteId ()Ljava/lang/String;
+	public abstract fun gpuTimer (Ljava/lang/String;Ljava/lang/String;)Ldev/deftu/minebench/api/FrameTimer;
+	public abstract fun metric (Ldev/deftu/minebench/api/MetricSpec;)Ldev/deftu/minebench/api/Metric;
+	public abstract fun metric (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldev/deftu/minebench/api/MetricKind;)Ldev/deftu/minebench/api/Metric;
+	public abstract fun note (Ljava/lang/String;Ljava/lang/String;)V
+	public abstract fun onCleanup (Ljava/lang/Runnable;)V
+	public abstract fun skip (Ljava/lang/String;)V
+	public abstract fun warn (Ljava/lang/String;)V
+}
+
+public final class dev/deftu/minebench/api/CaseOutcome : java/lang/Enum {
+	public static final field CANCELLED Ldev/deftu/minebench/api/CaseOutcome;
+	public static final field FAILED Ldev/deftu/minebench/api/CaseOutcome;
+	public static final field OK Ldev/deftu/minebench/api/CaseOutcome;
+	public static final field SKIPPED Ldev/deftu/minebench/api/CaseOutcome;
+	public static final field UNAVAILABLE Ldev/deftu/minebench/api/CaseOutcome;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/deftu/minebench/api/CaseOutcome;
+	public static fun values ()[Ldev/deftu/minebench/api/CaseOutcome;
+}
+
+public abstract interface class dev/deftu/minebench/api/CaseReport {
+	public abstract fun getAverageFps ()Ljava/lang/Double;
+	public abstract fun getCaseId ()Ljava/lang/String;
+	public abstract fun getGpuFrameMs ()Ljava/lang/Double;
+	public abstract fun getLow01Fps ()Ljava/lang/Double;
+	public abstract fun getLow1Fps ()Ljava/lang/Double;
+	public abstract fun getMetrics ()Ljava/util/Map;
+	public abstract fun getName ()Ljava/lang/String;
+	public abstract fun getOutcome ()Ldev/deftu/minebench/api/CaseOutcome;
+	public abstract fun getP99FrameMs ()Ljava/lang/Double;
+	public abstract fun getReason ()Ljava/lang/String;
+	public abstract fun getRuns ()I
+	public abstract fun getSuiteId ()Ljava/lang/String;
+}
+
+public final class dev/deftu/minebench/api/CaseSettings {
+	public static final field Companion Ldev/deftu/minebench/api/CaseSettings$Companion;
+	public static final fun builder ()Ldev/deftu/minebench/api/CaseSettings$Builder;
+	public final fun getGraphics ()Ldev/deftu/minebench/api/GraphicsLevel;
+	public final fun getRenderDistance ()Ljava/lang/Integer;
+	public final fun getSimulationDistance ()Ljava/lang/Integer;
+}
+
+public final class dev/deftu/minebench/api/CaseSettings$Builder {
+	public final fun build ()Ldev/deftu/minebench/api/CaseSettings;
+	public final fun graphics (Ldev/deftu/minebench/api/GraphicsLevel;)Ldev/deftu/minebench/api/CaseSettings$Builder;
+	public final fun renderDistance (I)Ldev/deftu/minebench/api/CaseSettings$Builder;
+	public final fun simulationDistance (I)Ldev/deftu/minebench/api/CaseSettings$Builder;
+}
+
+public final class dev/deftu/minebench/api/CaseSettings$Companion {
+	public final fun builder ()Ldev/deftu/minebench/api/CaseSettings$Builder;
+}
+
+public final class dev/deftu/minebench/api/CaseTiming {
+	public static final field Companion Ldev/deftu/minebench/api/CaseTiming$Companion;
+	public static final field DEFAULT Ldev/deftu/minebench/api/CaseTiming;
+	public static final fun builder ()Ldev/deftu/minebench/api/CaseTiming$Builder;
+	public final fun getMeasureSeconds ()Ljava/lang/Double;
+	public final fun getReadyTimeoutSeconds ()D
+	public final fun getRepeats ()Ljava/lang/Integer;
+	public final fun getSettleSeconds ()D
+	public final fun getWarmUpSeconds ()Ljava/lang/Double;
+}
+
+public final class dev/deftu/minebench/api/CaseTiming$Builder {
+	public final fun build ()Ldev/deftu/minebench/api/CaseTiming;
+	public final fun measureSeconds (D)Ldev/deftu/minebench/api/CaseTiming$Builder;
+	public final fun readyTimeoutSeconds (D)Ldev/deftu/minebench/api/CaseTiming$Builder;
+	public final fun repeats (I)Ldev/deftu/minebench/api/CaseTiming$Builder;
+	public final fun settleSeconds (D)Ldev/deftu/minebench/api/CaseTiming$Builder;
+	public final fun warmUpSeconds (D)Ldev/deftu/minebench/api/CaseTiming$Builder;
+}
+
+public final class dev/deftu/minebench/api/CaseTiming$Companion {
+	public final fun builder ()Ldev/deftu/minebench/api/CaseTiming$Builder;
+}
+
+public abstract interface class dev/deftu/minebench/api/EntityHandle {
+	public abstract fun isAlive ()Z
+	public abstract fun moveTo (DDDF)V
+	public abstract fun remove ()V
+}
+
+public abstract interface class dev/deftu/minebench/api/FrameTimer {
+	public abstract fun begin ()V
+	public abstract fun end ()V
+}
+
+public final class dev/deftu/minebench/api/GraphicsLevel : java/lang/Enum {
+	public static final field FABULOUS Ldev/deftu/minebench/api/GraphicsLevel;
+	public static final field FANCY Ldev/deftu/minebench/api/GraphicsLevel;
+	public static final field FAST Ldev/deftu/minebench/api/GraphicsLevel;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/deftu/minebench/api/GraphicsLevel;
+	public static fun values ()[Ldev/deftu/minebench/api/GraphicsLevel;
+}
+
+public abstract interface class dev/deftu/minebench/api/Metric {
+	public abstract fun record (D)V
+}
+
+public final class dev/deftu/minebench/api/MetricDirection : java/lang/Enum {
+	public static final field HIGHER_IS_BETTER Ldev/deftu/minebench/api/MetricDirection;
+	public static final field LOWER_IS_BETTER Ldev/deftu/minebench/api/MetricDirection;
+	public static final field NEUTRAL Ldev/deftu/minebench/api/MetricDirection;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/deftu/minebench/api/MetricDirection;
+	public static fun values ()[Ldev/deftu/minebench/api/MetricDirection;
+}
+
+public final class dev/deftu/minebench/api/MetricKind : java/lang/Enum {
+	public static final field COUNTER Ldev/deftu/minebench/api/MetricKind;
+	public static final field PER_FRAME Ldev/deftu/minebench/api/MetricKind;
+	public static final field PER_RUN Ldev/deftu/minebench/api/MetricKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/deftu/minebench/api/MetricKind;
+	public static fun values ()[Ldev/deftu/minebench/api/MetricKind;
+}
+
+public final class dev/deftu/minebench/api/MetricSpec {
+	public static final field Companion Ldev/deftu/minebench/api/MetricSpec$Companion;
+	public static final fun builder (Ljava/lang/String;Ljava/lang/String;)Ldev/deftu/minebench/api/MetricSpec$Builder;
+	public final fun getDecimals ()Ljava/lang/Integer;
+	public final fun getDirection ()Ldev/deftu/minebench/api/MetricDirection;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getKind ()Ldev/deftu/minebench/api/MetricKind;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getUnit ()Ljava/lang/String;
+}
+
+public final class dev/deftu/minebench/api/MetricSpec$Builder {
+	public final fun build ()Ldev/deftu/minebench/api/MetricSpec;
+	public final fun decimals (I)Ldev/deftu/minebench/api/MetricSpec$Builder;
+	public final fun direction (Ldev/deftu/minebench/api/MetricDirection;)Ldev/deftu/minebench/api/MetricSpec$Builder;
+	public final fun kind (Ldev/deftu/minebench/api/MetricKind;)Ldev/deftu/minebench/api/MetricSpec$Builder;
+	public final fun unit (Ljava/lang/String;)Ldev/deftu/minebench/api/MetricSpec$Builder;
+}
+
+public final class dev/deftu/minebench/api/MetricSpec$Companion {
+	public final fun builder (Ljava/lang/String;Ljava/lang/String;)Ldev/deftu/minebench/api/MetricSpec$Builder;
+}
+
+public abstract interface class dev/deftu/minebench/api/MineBenchEntrypoint {
+	public abstract fun registerSuites (Ldev/deftu/minebench/api/SuiteRegistry;)V
+}
+
+public abstract interface class dev/deftu/minebench/api/ReadyCheck {
+	public abstract fun isReady (Ldev/deftu/minebench/api/CaseContext;)Z
+}
+
+public final class dev/deftu/minebench/api/RunRequest {
+	public static final field Companion Ldev/deftu/minebench/api/RunRequest$Companion;
+	public static final fun builder ()Ldev/deftu/minebench/api/RunRequest$Builder;
+	public static final fun defaults ()Ldev/deftu/minebench/api/RunRequest;
+	public final fun getCases ()Ljava/util/Set;
+	public final fun getMeasureSeconds ()D
+	public final fun getPreset ()Z
+	public final fun getRepeats ()I
+	public final fun getWarmUpSeconds ()D
+}
+
+public final class dev/deftu/minebench/api/RunRequest$Builder {
+	public final fun build ()Ldev/deftu/minebench/api/RunRequest;
+	public final fun cases (Ljava/util/Collection;)Ldev/deftu/minebench/api/RunRequest$Builder;
+	public final fun measureSeconds (D)Ldev/deftu/minebench/api/RunRequest$Builder;
+	public final fun preset (Z)Ldev/deftu/minebench/api/RunRequest$Builder;
+	public final fun repeats (I)Ldev/deftu/minebench/api/RunRequest$Builder;
+	public final fun warmUpSeconds (D)Ldev/deftu/minebench/api/RunRequest$Builder;
+}
+
+public final class dev/deftu/minebench/api/RunRequest$Companion {
+	public final fun builder ()Ldev/deftu/minebench/api/RunRequest$Builder;
+	public final fun defaults ()Ldev/deftu/minebench/api/RunRequest;
+}
+
+public final class dev/deftu/minebench/api/Scene {
+	public static final field Companion Ldev/deftu/minebench/api/Scene$Companion;
+	public static final fun fixed (DDDFF)Ldev/deftu/minebench/api/Scene;
+	public static final fun fixed (Ldev/deftu/minebench/api/CameraPosition;)Ldev/deftu/minebench/api/Scene;
+	public static final fun flight ()Ldev/deftu/minebench/api/Scene;
+	public static final fun flight (Ljava/lang/String;)Ldev/deftu/minebench/api/Scene;
+	public final fun getCameraPath ()Ldev/deftu/minebench/api/CameraPath;
+	public final fun getFlightPath ()Ljava/lang/String;
+	public final fun getHook ()Ldev/deftu/minebench/api/SceneHook;
+	public final fun getMode ()Ldev/deftu/minebench/api/SceneMode;
+	public final fun getPosition ()Ldev/deftu/minebench/api/CameraPosition;
+	public final fun getTimeOfDay ()Ljava/lang/Integer;
+	public final fun getWeather ()Ldev/deftu/minebench/api/Weather;
+	public static final fun path (Ldev/deftu/minebench/api/CameraPath;)Ldev/deftu/minebench/api/Scene;
+	public static final fun sky ()Ldev/deftu/minebench/api/Scene;
+	public static final fun staticTerrain ()Ldev/deftu/minebench/api/Scene;
+	public final fun withHook (Ldev/deftu/minebench/api/SceneHook;)Ldev/deftu/minebench/api/Scene;
+	public final fun withTime (I)Ldev/deftu/minebench/api/Scene;
+	public final fun withWeather (Ldev/deftu/minebench/api/Weather;)Ldev/deftu/minebench/api/Scene;
+}
+
+public final class dev/deftu/minebench/api/Scene$Companion {
+	public final fun fixed (DDDFF)Ldev/deftu/minebench/api/Scene;
+	public final fun fixed (Ldev/deftu/minebench/api/CameraPosition;)Ldev/deftu/minebench/api/Scene;
+	public final fun flight ()Ldev/deftu/minebench/api/Scene;
+	public final fun flight (Ljava/lang/String;)Ldev/deftu/minebench/api/Scene;
+	public static synthetic fun flight$default (Ldev/deftu/minebench/api/Scene$Companion;Ljava/lang/String;ILjava/lang/Object;)Ldev/deftu/minebench/api/Scene;
+	public final fun path (Ldev/deftu/minebench/api/CameraPath;)Ldev/deftu/minebench/api/Scene;
+	public final fun sky ()Ldev/deftu/minebench/api/Scene;
+	public final fun staticTerrain ()Ldev/deftu/minebench/api/Scene;
+}
+
+public abstract interface class dev/deftu/minebench/api/SceneContext {
+	public abstract fun getCameraPitch ()F
+	public abstract fun getCameraX ()D
+	public abstract fun getCameraY ()D
+	public abstract fun getCameraYaw ()F
+	public abstract fun getCameraZ ()D
+	public abstract fun getElapsedSeconds ()D
+	public abstract fun onCleanup (Ljava/lang/Runnable;)V
+	public abstract fun runCommand (Ljava/lang/String;)V
+	public abstract fun setBlock (IIILjava/lang/String;)V
+	public abstract fun spawnEntity (Ljava/lang/String;DDDF)Ldev/deftu/minebench/api/EntityHandle;
+}
+
+public abstract interface class dev/deftu/minebench/api/SceneHook {
+	public abstract fun setup (Ldev/deftu/minebench/api/SceneContext;)V
+	public fun tick (Ldev/deftu/minebench/api/SceneContext;)V
+}
+
+public final class dev/deftu/minebench/api/SceneHook$DefaultImpls {
+	public static fun tick (Ldev/deftu/minebench/api/SceneHook;Ldev/deftu/minebench/api/SceneContext;)V
+}
+
+public final class dev/deftu/minebench/api/SceneMode : java/lang/Enum {
+	public static final field FIXED Ldev/deftu/minebench/api/SceneMode;
+	public static final field FLIGHT Ldev/deftu/minebench/api/SceneMode;
+	public static final field SKY Ldev/deftu/minebench/api/SceneMode;
+	public static final field STATIC_TERRAIN Ldev/deftu/minebench/api/SceneMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/deftu/minebench/api/SceneMode;
+	public static fun values ()[Ldev/deftu/minebench/api/SceneMode;
+}
+
+public abstract interface class dev/deftu/minebench/api/SuiteRegistry {
+	public fun addListener (Ldev/deftu/minebench/api/BenchmarkListener;)V
+	public fun addSystemInfo (Ldev/deftu/minebench/api/SystemInfoSource;)V
+	public abstract fun register (Ldev/deftu/minebench/api/BenchmarkSuite;)V
+}
+
+public final class dev/deftu/minebench/api/SuiteRegistry$DefaultImpls {
+	public static fun addListener (Ldev/deftu/minebench/api/SuiteRegistry;Ldev/deftu/minebench/api/BenchmarkListener;)V
+	public static fun addSystemInfo (Ldev/deftu/minebench/api/SuiteRegistry;Ldev/deftu/minebench/api/SystemInfoSource;)V
+}
+
+public abstract interface class dev/deftu/minebench/api/SuiteReport {
+	public abstract fun getAborted ()Ljava/lang/String;
+	public abstract fun getCases ()Ljava/util/List;
+	public abstract fun getResultName ()Ljava/lang/String;
+	public abstract fun getSuiteId ()Ljava/lang/String;
+}
+
+public abstract interface class dev/deftu/minebench/api/SystemInfoSource {
+	public abstract fun collect ()Ljava/util/Map;
+}
+
+public final class dev/deftu/minebench/api/Weather : java/lang/Enum {
+	public static final field CLEAR Ldev/deftu/minebench/api/Weather;
+	public static final field RAIN Ldev/deftu/minebench/api/Weather;
+	public static final field THUNDER Ldev/deftu/minebench/api/Weather;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/deftu/minebench/api/Weather;
+	public static fun values ()[Ldev/deftu/minebench/api/Weather;
+}
+
