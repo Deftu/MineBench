@@ -1,6 +1,5 @@
 package dev.deftu.minebench.core
 
-import org.apache.commons.lang3.StringEscapeUtils
 import java.util.Locale
 
 object Csv {
@@ -21,30 +20,39 @@ object Csv {
             }
             for (run in case.runs) {
                 val f = run.frames
-                row(out, listOf(
-                    case.id, case.name, case.status.id, run.repeat.toString(), f.frames.toString(), n(f.durationSeconds),
-                    n(f.averageFps), n(f.low1Fps), n(f.low01Fps), n(f.meanMs), n(f.p50Ms), n(f.p90Ms), n(f.p95Ms),
-                    n(f.p99Ms), n(f.p999Ms), n(f.maxMs), n(run.gpuMs?.mean), n(run.gpuMs?.p95), n(run.memory.heapPeakMb),
-                    run.memory.gcCount.toString(), run.memory.gcMillis.toString(), n(run.memory.vramUsedMb),
-                    run.warnings.joinToString(" ") { it.id },
-                ) + metricIds.map { id -> n(run.metrics.firstOrNull { it.id == id }?.headline) })
+                row(
+                    out,
+                    listOf(
+                        case.id, case.name, case.status.id, run.repeat.toString(), f.frames.toString(), n(f.durationSeconds),
+                        n(f.averageFps), n(f.low1Fps), n(f.low01Fps), n(f.meanMs), n(f.p50Ms), n(f.p90Ms), n(f.p95Ms),
+                        n(f.p99Ms), n(f.p999Ms), n(f.maxMs), n(run.gpuMs?.mean), n(run.gpuMs?.p95), n(run.memory.heapPeakMb),
+                        run.memory.gcCount.toString(), run.memory.gcMillis.toString(), n(run.memory.vramUsedMb),
+                        run.warnings.joinToString(" ") { it.id },
+                    ) + metricIds.map { id -> n(run.metrics.firstOrNull { it.id == id }?.headline) }
+                )
             }
             val s = case.summary ?: continue
-            row(out, listOf(
-                case.id, case.name, case.status.id, "median", "", "", n(s.averageFps.median), n(s.low1Fps), n(s.low01Fps),
-                "", n(s.p50Ms), "", n(s.p95Ms), n(s.p99Ms), "", "", n(s.gpuMs), "", n(s.heapPeakMb), "", "", n(s.vramUsedMb),
-                case.warnings.joinToString(" ") { it.id },
-            ) + metricIds.map { n(s.metrics[it]) })
+            row(
+                out,
+                listOf(
+                    case.id, case.name, case.status.id, "median", "", "", n(s.averageFps.median), n(s.low1Fps), n(s.low01Fps),
+                    "", n(s.p50Ms), "", n(s.p95Ms), n(s.p99Ms), "", "", n(s.gpuMs), "", n(s.heapPeakMb), "", "", n(s.vramUsedMb),
+                    case.warnings.joinToString(" ") { it.id },
+                ) + metricIds.map { n(s.metrics[it]) }
+            )
         }
         return out.toString()
     }
 
     private fun n(value: Double?): String = if (value == null || value.isNaN()) "" else String.format(Locale.ROOT, "%.3f", value)
 
+    private fun escape(cell: String): String =
+        if (cell.any { it in ",\"\r\n" }) "\"${cell.replace("\"", "\"\"")}\"" else cell
+
     private fun row(out: StringBuilder, cells: List<String>) {
         cells.forEachIndexed { i, cell ->
             if (i > 0) out.append(',')
-            out.append(StringEscapeUtils.escapeCsv(cell))
+            out.append(escape(cell))
         }
         out.append('\n')
     }

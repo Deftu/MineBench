@@ -17,6 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ClientPacketListener.class)
 public abstract class ClientPacketListenerMixin {
     //? if <26.4 {
+    // A bare literal has no source, so the dispatcher's source type doesn't matter.
     @SuppressWarnings({"unchecked", "rawtypes"})
     @Inject(method = "handleCommands", at = @At("TAIL"))
     private void minebench$suggestCommand(CallbackInfo ci) {

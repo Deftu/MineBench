@@ -4,10 +4,10 @@ package dev.deftu.minebench.mixin.legacy;
 /*import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import dev.deftu.minebench.command.MineBenchCommand;
-import net.minecraft.client.entity.living.player.LocalClientPlayerEntity;
+import net.minecraft.client.player.LocalPlayer;
 import org.spongepowered.asm.mixin.Mixin;
 
-@Mixin(LocalClientPlayerEntity.class)
+@Mixin(LocalPlayer.class)
 public abstract class LocalClientPlayerEntityMixin {
     @WrapMethod(method = "sendChat")
     private void minebench$runCommand(String message, Operation<Void> original) {

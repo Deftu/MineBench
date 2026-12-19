@@ -21,7 +21,7 @@ object OptionsBackup {
     fun restoreAfterCrash(gameDir: File) {
         val (options, backup) = files(gameDir)
         if (!backup.exists()) return
-        runCatching {
+        val _ = runCatching {
             backup.copyTo(options, overwrite = true)
             backup.delete()
             MineBench.LOGGER.warn("MineBench put back the options it changed before the game last closed unexpectedly")

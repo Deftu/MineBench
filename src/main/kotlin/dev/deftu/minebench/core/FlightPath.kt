@@ -12,10 +12,12 @@ class FlightPath(val id: String, val name: String, keyframes: List<Keyframe>) {
         val yaw = DoubleArray(ordered.size)
         yaw[0] = ordered[0].yaw
         for (i in 1 until ordered.size) {
-            var delta = (ordered[i].yaw - ordered[i - 1].yaw) % 360.0
-            if (delta > 180.0) delta -= 360.0
-            if (delta < -180.0) delta += 360.0
-            yaw[i] = yaw[i - 1] + delta
+            val delta = (ordered[i].yaw - ordered[i - 1].yaw) % 360.0
+            yaw[i] = yaw[i - 1] + when {
+                delta > 180.0 -> delta - 360.0
+                delta < -180.0 -> delta + 360.0
+                else -> delta
+            }
         }
         values = arrayOf(
             DoubleArray(ordered.size) { ordered[it].x },

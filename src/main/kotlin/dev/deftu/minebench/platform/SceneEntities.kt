@@ -8,7 +8,7 @@ import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.Mob
 //?} else {
 /*import net.minecraft.entity.Entities
-import net.minecraft.entity.Entity
+import net.minecraft.world.entity.Entity
 import net.minecraft.nbt.NbtCompound
 *///?}
 //? if >=1.21.11 {

@@ -8,8 +8,8 @@ import net.minecraft.client.gui.screens.Screen
 import net.minecraft.network.chat.Component
 //?} else {
 /*import net.minecraft.client.gui.GuiElement
-import net.minecraft.client.gui.screen.Screen
-import net.minecraft.client.gui.widget.ButtonWidget as Button
+import net.minecraft.client.gui.screens.Screen
+import net.minecraft.client.gui.components.Button
 import java.awt.Desktop
 *///?}
 //? if >=26.1 {
@@ -69,14 +69,14 @@ abstract class BenchScreen(title: String, protected val parent: Screen?) : Scree
         this.graphics = null
     }
 
-    protected fun button(x: Int, y: Int, width: Int, height: Int, label: String, action: () -> Unit): BenchButton {
+    protected fun button(x: Int, y: Int, width: Int, height: Int, label: String, action: (BenchButton) -> Unit): BenchButton {
         //? if >=1.21 {
-        val widget = Button.builder(Component.literal(label)) { action() }.bounds(x, y, width, height).build()
+        val widget = Button.builder(Component.literal(label)) { action(BenchButton(it)) }.bounds(x, y, width, height).build()
         addRenderableWidget(widget)
         //?} else {
         /*val widget = Button(buttons.size, x, y, width, height, label)
         buttons.add(widget)
-        actions[widget.id] = action
+        actions[widget.id] = { action(BenchButton(widget)) }
         *///?}
         return BenchButton(widget)
     }
@@ -109,11 +109,7 @@ abstract class BenchScreen(title: String, protected val parent: Screen?) : Scree
     }
 
     protected fun textWidth(text: String): Int {
-        //? if >=1.21 {
         return font.width(text)
-        //?} else {
-        /*return textRenderer.getWidth(text)
-        *///?}
     }
 
     protected fun text(text: String, x: Int, y: Int, color: Int = WHITE) {
@@ -122,7 +118,7 @@ abstract class BenchScreen(title: String, protected val parent: Screen?) : Scree
         //?} else if >=1.21 {
         /*graphics?.drawString(font, text, x, y, color)
         *///?} else {
-        /*textRenderer.drawWithShadow(text, x.toFloat(), y.toFloat(), color)
+        /*font.drawWithShadow(text, x.toFloat(), y.toFloat(), color)
         *///?}
     }
 
@@ -153,7 +149,7 @@ abstract class BenchScreen(title: String, protected val parent: Screen?) : Scree
         //?} else if >=1.21 {
         /*Util.getPlatform().openFile(folder)
         *///?} else {
-        /*runCatching { Desktop.getDesktop().open(folder) }
+        /*val _ = runCatching { Desktop.getDesktop().open(folder) }
         *///?}
     }
 

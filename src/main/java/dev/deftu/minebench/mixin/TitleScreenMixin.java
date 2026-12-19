@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 //? if >=1.21 {
 import net.minecraft.client.gui.screens.TitleScreen;
 //?} else {
-/*import net.minecraft.client.gui.screen.menu.TitleScreen;
+/*import net.minecraft.client.gui.screens.TitleScreen;
 *///?}
 
 @Mixin(TitleScreen.class)

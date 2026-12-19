@@ -4,7 +4,7 @@ package dev.deftu.minebench.screen
 import net.minecraft.client.gui.components.Button
 import net.minecraft.network.chat.Component
 //?} else {
-/*import net.minecraft.client.gui.widget.ButtonWidget as Button
+/*import net.minecraft.client.gui.components.Button
 *///?}
 
 class BenchButton internal constructor(private val widget: Button) {

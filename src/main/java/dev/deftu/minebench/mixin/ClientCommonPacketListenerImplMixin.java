@@ -12,11 +12,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ClientCommonPacketListenerImpl.class)
 public abstract class ClientCommonPacketListenerImplMixin {
+    // A bare literal has no source, so the dispatcher's source type doesn't matter.
     @SuppressWarnings({"unchecked", "rawtypes"})
     @Inject(method = "handleCommands", at = @At("TAIL"))
     private void minebench$suggestCommand(CallbackInfo ci) {
-        CommandBoxAccessor box = (CommandBoxAccessor) ((ClientCommonPacketListenerImpl) (Object) this).commandSuggestions();
-        ((CommandDispatcher) box.minebench$dispatcher()).register(LiteralArgumentBuilder.literal(MineBenchCommand.NAME));
+        ((CommandDispatcher) ((ClientCommonPacketListenerImpl) (Object) this).commandSuggestions().dispatcher).register(LiteralArgumentBuilder.literal(MineBenchCommand.NAME));
     }
 }
 *///?}

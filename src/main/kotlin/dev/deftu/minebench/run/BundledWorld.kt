@@ -28,7 +28,7 @@ object BundledWorld {
 
     fun scenes(): SceneLibrary {
         val text = javaClass.getResourceAsStream(SCENE)?.use { it.reader().readText() }
-            ?: throw IllegalStateException("MineBench is missing its scene file")
+            ?: error("MineBench is missing its scene file")
         return SceneLibrary.parse(text)
     }
 
@@ -36,12 +36,12 @@ object BundledWorld {
         val target = File(Platform.gameDirectory, "saves/$FOLDER")
         if (target.exists()) target.deleteRecursively()
         target.mkdirs()
-        val stream = javaClass.getResourceAsStream(WORLD) ?: throw IllegalStateException("MineBench is missing its world")
+        val stream = javaClass.getResourceAsStream(WORLD) ?: error("MineBench is missing its world")
         ZipInputStream(stream.buffered()).use { zip ->
             while (true) {
                 val entry = zip.nextEntry ?: break
                 val out = File(target, entry.name).canonicalFile
-                if (!out.path.startsWith(target.canonicalPath)) throw IllegalStateException("Bad path in the bundled world: ${entry.name}")
+                check(out.path.startsWith(target.canonicalPath)) { "Bad path in the bundled world: ${entry.name}" }
                 if (entry.isDirectory) {
                     out.mkdirs()
                 } else {

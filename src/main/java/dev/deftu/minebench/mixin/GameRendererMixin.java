@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 //? if >=1.21 {
 import net.minecraft.client.renderer.GameRenderer;
 //?} else {
-/*import net.minecraft.client.render.GameRenderer;
+/*import net.minecraft.client.renderer.GameRenderer;
 *///?}
 
 @Mixin(GameRenderer.class)

@@ -4,37 +4,9 @@ mod.group = "dev.deftu"
 mod.version = "0.1.0"
 mod.description = "A repeatable FPS benchmark for Minecraft. Every run uses the same world, settings and camera paths."
 
-deps.fabric_loader = "0.19.3"
-deps.fabric_language_kotlin = "1.14.1+kotlin.2.4.20"
-deps.fabric_language_kotlin_min = "1.13.13+kotlin.2.4.10"
-
-loomx.loom_version = "1.19-SNAPSHOT"
-
-["1.8.9"]
-mod.mc_compat = "1.8.9"
-mod.mc_releases = ["1.8.9"]
-feather_build = 2
+publish.modrinth = "xOqdRaTD"
+publish.curseforge = "1881513"
 
 ["1.21.1"]
 mod.mc_compat = ">=1.21 <=1.21.1"
 mod.mc_releases = ["1.21", "1.21.1"]
-
-["1.21.11"]
-mod.mc_compat = "1.21.11"
-mod.mc_releases = ["1.21.11"]
-
-["26.1"]
-mod.mc_compat = "~26.1"
-mod.mc_releases = ["26.1", "26.1.1", "26.1.2"]
-
-["26.2"]
-mod.mc_compat = "~26.2"
-mod.mc_releases = ["26.2"]
-
-["26.3"]
-mod.mc_compat = "~26.3"
-mod.mc_releases = ["26.3"]
-
-["26.4"]
-mod.mc_compat = "~26.4"
-mod.mc_releases = ["26.4"]

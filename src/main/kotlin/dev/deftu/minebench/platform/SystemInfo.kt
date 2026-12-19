@@ -21,9 +21,11 @@ import org.lwjgl.opengl.GLContext
 *///?}
 
 object SystemInfo {
-    private const val NVX_TOTAL_KB = 0x9048
+    //? if <26.2 {
+    /*private const val NVX_TOTAL_KB = 0x9048
     private const val NVX_AVAILABLE_KB = 0x9049
     private const val ATI_TEXTURE_FREE = 0x87FC
+    *///?}
 
     @Volatile
     private var nvidiaSmi: Boolean? = null
@@ -43,7 +45,7 @@ object SystemInfo {
         *///?} else if >=1.21 {
         /*return GpuInfo(GlUtil.getRenderer(), GlUtil.getVendor(), GlUtil.getOpenGLVersion(), "OpenGL", null)
         *///?} else {
-        /*return GpuInfo(GL11.glGetString(GL11.GL_RENDERER), GL11.glGetString(GL11.GL_VENDOR), GL11.glGetString(GL11.GL_VERSION), "OpenGL", null)
+        /*return GpuInfo(GL11.glGetString(GL11.GL_RENDERER).orEmpty(), GL11.glGetString(GL11.GL_VENDOR).orEmpty(), GL11.glGetString(GL11.GL_VERSION).orEmpty(), "OpenGL", null)
         *///?}
     }
 
@@ -79,8 +81,9 @@ object SystemInfo {
 
     fun host(): Map<String, Any?> {
         val os = ManagementFactory.getOperatingSystemMXBean()
+        // The replacements only exist on Java 14 and newer.
         @Suppress("DEPRECATION")
-        val (totalRam, freeRam) = (os as? OperatingSystemMXBean)?.let { it.totalPhysicalMemorySize to it.freePhysicalMemorySize } ?: (0L to 0L)
+            val (totalRam, freeRam) = (os as? OperatingSystemMXBean)?.let { it.totalPhysicalMemorySize to it.freePhysicalMemorySize } ?: (0L to 0L)
         val runtime = Runtime.getRuntime()
         return linkedMapOf(
             "cpu" to cpuName(),
@@ -115,7 +118,9 @@ object SystemInfo {
         val name = when {
             "win" in os -> run("reg", "query", "HKLM\\HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0", "/v", "ProcessorNameString")
                 ?.lineSequence()?.firstOrNull { "ProcessorNameString" in it }?.substringAfter("REG_SZ")?.trim()
+
             "mac" in os -> run("sysctl", "-n", "machdep.cpu.brand_string")?.trim()
+
             else -> runCatching { File("/proc/cpuinfo").readLines().firstOrNull { it.startsWith("model name") }?.substringAfter(":")?.trim() }.getOrNull()
         }
         return name ?: System.getenv("PROCESSOR_IDENTIFIER") ?: "unknown"
