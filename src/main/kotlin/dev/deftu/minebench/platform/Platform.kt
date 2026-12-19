@@ -128,7 +128,7 @@ object Platform {
         //? if >=1.21 {
         mc.execute(task)
         //?} else {
-        /*mc.executeTask(task)
+        /*mc.submit(task)
         *///?}
     }
 
@@ -136,7 +136,7 @@ object Platform {
         //? if >=1.21 {
         server.execute(task)
         //?} else {
-        /*server.executeTask(task)
+        /*server.submit(task)
         *///?}
     }
 
