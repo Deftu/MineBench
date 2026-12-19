@@ -28,12 +28,15 @@ class CaseState(val index: Int, val case: BenchmarkCase, val timing: RunTiming) 
     val finished: Boolean
         get() = unavailable != null || stopStatus != null || error != null || runs.size >= timing.repeats
 
-    fun status(aborted: String?, abortStatus: CaseStatus): CaseStatus = when {
-        unavailable != null -> CaseStatus.UNAVAILABLE
-        stopStatus != null -> stopStatus!!
-        error != null -> abortStatus
-        runs.size < timing.repeats -> if (aborted != null) abortStatus else CaseStatus.FAILED
-        else -> CaseStatus.OK
+    fun status(aborted: String?, abortStatus: CaseStatus): CaseStatus {
+        val stopped = stopStatus
+        return when {
+            unavailable != null -> CaseStatus.UNAVAILABLE
+            stopped != null -> stopped
+            error != null -> abortStatus
+            runs.size < timing.repeats -> if (aborted != null) abortStatus else CaseStatus.FAILED
+            else -> CaseStatus.OK
+        }
     }
 
     val reason: String?

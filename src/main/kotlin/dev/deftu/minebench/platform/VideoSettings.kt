@@ -31,6 +31,7 @@ object VideoSettings {
         get() = Platform.mc.options
 
     //? if >=1.21 {
+    // A knob only gets back values it read itself.
     @Suppress("UNCHECKED_CAST")
     private fun <T : Any> knob(id: String, option: OptionInstance<T>) = Knob(id, { option.get() }, { option.set(it as T) })
 
@@ -38,6 +39,7 @@ object VideoSettings {
     private fun biomeBlend() = knob("biomeBlend", options.biomeBlendRadius())
     private fun entityDistance() = knob("entityDistance", options.entityDistanceScaling())
     private fun chunkUpdates() = knob("prioritizeChunkUpdates", options.prioritizeChunkUpdates())
+
     //?}
     //? if >=1.21.11
     private fun inactivityLimit() = knob("inactivityFpsLimit", options.inactivityFpsLimit())
@@ -51,6 +53,7 @@ object VideoSettings {
     private fun entityShadows() = knob("entityShadows", options.entityShadows())
     private fun particles() = knob("particles", options.particles())
     private fun fov() = knob("fov", options.fov())
+
     //?} else {
     /*private fun vsync() = Knob("vsync", { options.vsync }, {
         options.vsync = it as Boolean
@@ -237,7 +240,7 @@ object VideoSettings {
 
     private fun afterChanges() {
         //? if <1.21
-        /*Platform.mc.worldRenderer?.reload()*/
+        /*Platform.mc.levelRenderer?.reload()*/
     }
 
     fun apply(preset: Boolean): SettingsSnapshot {
@@ -276,7 +279,7 @@ object VideoSettings {
 
     private fun restoreKnobs(values: List<Pair<Knob, Any>>) {
         for ((knob, value) in values.asReversed()) {
-            runCatching { knob.write(value) }
+            val _ = runCatching { knob.write(value) }
         }
     }
 

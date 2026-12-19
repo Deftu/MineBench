@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Now needs Fabric Language Kotlin 1.14.4 or newer.
+- Now needs Fabric Loader 0.19.5 or newer, or 0.20.1 or newer on 26.4.
+- The 26.4 build now targets 26.4.1.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added

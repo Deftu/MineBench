@@ -9,8 +9,8 @@ import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.gui.screens.TitleScreen
 import net.minecraft.commands.CommandSource
 //?} else {
-/*import net.minecraft.client.gui.screen.Screen
-import net.minecraft.client.gui.screen.menu.TitleScreen
+/*import net.minecraft.client.gui.screens.Screen
+import net.minecraft.client.gui.screens.TitleScreen
 import org.lwjgl.opengl.Display
 import org.lwjgl.opengl.DisplayMode
 *///?}
@@ -32,11 +32,7 @@ object Platform {
         get() = FabricLoader.getInstance().getModContainer("minecraft").map { it.metadata.version.friendlyString }.orElse("unknown")
 
     val gameDirectory: File
-        //? if >=1.21 {
         get() = mc.gameDirectory
-        //?} else {
-        /*get() = mc.gameDir
-        *///?}
 
     val screen: Screen?
         //? if >=26.2 {
@@ -48,21 +44,15 @@ object Platform {
     fun setScreen(screen: Screen?) {
         //? if >=26.2 {
         mc.gui.setScreen(screen)
-        //?} else if >=1.21 {
+        //?} else {
         /*mc.setScreen(screen)
-        *///?} else {
-        /*mc.openScreen(screen)
         *///?}
     }
 
     fun titleScreen(): Screen = TitleScreen()
 
     val inWorld: Boolean
-        //? if >=1.21 {
         get() = mc.level != null && mc.player != null
-        //?} else {
-        /*get() = mc.world != null && mc.player != null
-        *///?}
 
     val isWindowFocused: Boolean
         //? if >=1.21 {
@@ -132,17 +122,13 @@ object Platform {
     }
 
     val integratedServer: MinecraftServer?
-        //? if >=1.21 {
         get() = mc.singleplayerServer
-        //?} else {
-        /*get() = mc.getServer()
-        *///?}
 
     fun executeOnClient(task: Runnable) {
         //? if >=1.21 {
         mc.execute(task)
         //?} else {
-        /*mc.executeTask(task)
+        /*mc.submit(task)
         *///?}
     }
 
@@ -150,7 +136,7 @@ object Platform {
         //? if >=1.21 {
         server.execute(task)
         //?} else {
-        /*server.executeTask(task)
+        /*server.submit(task)
         *///?}
     }
 
@@ -184,7 +170,7 @@ object Platform {
         /*mc.level?.disconnect()
         mc.disconnect()
         *///?} else {
-        /*mc.world?.disconnect()
+        /*mc.level?.disconnect()
         mc.setWorld(null)
         *///?}
     }

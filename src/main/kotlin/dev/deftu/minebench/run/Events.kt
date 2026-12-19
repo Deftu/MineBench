@@ -13,14 +13,16 @@ object Events {
     fun caseFinished(suiteId: String, result: CaseResult): CaseReport = CaseResultReport(suiteId, result).also { report -> each { it.onCaseFinished(report) } }
 
     fun suiteFinished(suiteId: String, resultName: String?, aborted: String?, cases: List<CaseReport>) {
-        val report = object : SuiteReport {
-            override val suiteId = suiteId
-            override val resultName = resultName
-            override val aborted = aborted
-            override val cases = cases
-        }
+        val report = FinishedSuite(suiteId, resultName, aborted, cases)
         each { it.onSuiteFinished(report) }
     }
+
+    private class FinishedSuite(
+        override val suiteId: String,
+        override val resultName: String?,
+        override val aborted: String?,
+        override val cases: List<CaseReport>,
+    ) : SuiteReport
 
     private inline fun each(action: (BenchmarkListener) -> Unit) {
         for ((modId, listener) in Suites.listeners) {

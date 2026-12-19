@@ -19,6 +19,6 @@ object Spark {
 
     fun record(metrics: CaseMetrics) {
         if (!available) return
-        runCatching { SparkStats.record(metrics, CPU_PROCESS, CPU_SYSTEM, MSPT) }
+        val _ = runCatching { SparkStats.record(metrics, CPU_PROCESS, CPU_SYSTEM, MSPT) }
     }
 }

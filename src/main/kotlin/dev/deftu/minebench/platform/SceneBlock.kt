@@ -6,9 +6,9 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.level.block.state.BlockState
 //?} else {
-/*import net.minecraft.block.Block
+/*import net.minecraft.world.level.block.Block
 import net.minecraft.block.state.BlockState
-import net.minecraft.util.math.BlockPos
+import net.minecraft.core.BlockPos
 *///?}
 //? if >=1.21.11 {
 import net.minecraft.resources.Identifier

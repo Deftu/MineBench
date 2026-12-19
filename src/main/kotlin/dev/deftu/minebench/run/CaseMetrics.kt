@@ -27,7 +27,7 @@ class CaseMetrics {
 
     private fun timer(id: String, name: String, create: (SampleBuffer) -> CaseTimer): FrameTimer = timersById.getOrPut(id) {
         val metric = declare(MetricInfo(id, name, "ms", MetricKind.PER_FRAME, MetricDirection.LOWER_IS_BETTER, 3))
-        create(metric.samples!!).also { timers += it }
+        create(checkNotNull(metric.samples)).also { timers += it }
     }
 
     operator fun get(id: String): Metric? = metrics[id]

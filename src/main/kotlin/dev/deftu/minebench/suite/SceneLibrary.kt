@@ -13,6 +13,7 @@ class SceneLibrary(
     fun path(id: String?): FlightPath = if (id == null) paths.first() else paths.firstOrNull { it.id == id } ?: throw IllegalArgumentException("No flight path called $id")
 
     companion object {
+        // The scene file is bundled with the mod, so its layout is known.
         @Suppress("UNCHECKED_CAST")
         fun parse(text: String): SceneLibrary {
             val root = Json.parse(text) as Map<String, Any?>
@@ -23,6 +24,7 @@ class SceneLibrary(
             return SceneLibrary(pose(root["static"]), pose(root["sky"]), paths)
         }
 
+        // The scene file is bundled with the mod, so its layout is known.
         @Suppress("UNCHECKED_CAST")
         private fun pose(value: Any?): CameraPose {
             val v = value as List<Double>

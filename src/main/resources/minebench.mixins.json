@@ -3,13 +3,7 @@
   "compatibilityLevel": "${java}",
   "minVersion": "0.8",
   "package": "dev.deftu.minebench.mixin",
-  "plugin": "dev.deftu.minebench.mixin.MineBenchMixinPlugin",
   "injectors": {
     "defaultRequire": 1
-  },
-  "client": [
-    "GameRendererMixin",
-    "MinecraftMixin",
-    "TitleScreenMixin"
-  ]
+  }
 }

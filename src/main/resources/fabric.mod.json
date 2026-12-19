@@ -23,6 +23,7 @@
             }
         ]
     },
+    "accessWidener": "minebench.ct",
     "mixins": [
         "minebench.mixins.json"
     ],

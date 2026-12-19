@@ -40,7 +40,9 @@ class RunSceneContext(private val server: MinecraftServer, start: CameraPose, va
     fun cleanup() {
         for (entity in spawned) if (entity.isAlive) entity.remove()
         spawned.clear()
-        for (block in blocks.asReversed()) runCatching { block.restore() }
+        for (block in blocks.asReversed()) {
+            val _ = runCatching { block.restore() }
+        }
         blocks.clear()
         for (action in cleanups) action.run()
         cleanups.clear()
