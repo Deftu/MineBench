@@ -1,5 +1,7 @@
 package dev.deftu.minebench.core
 
+// One property per field of the saved result file.
+@Suppress("LongParameterList")
 class BenchmarkResult(
     val mineBenchVersion: String,
     val minecraftVersion: String,

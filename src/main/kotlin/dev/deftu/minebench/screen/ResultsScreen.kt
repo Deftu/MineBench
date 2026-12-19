@@ -12,7 +12,7 @@ import kotlin.math.abs
 //? if >=1.21 {
 import net.minecraft.client.gui.screens.Screen
 //?} else {
-/*import net.minecraft.client.gui.screen.Screen
+/*import net.minecraft.client.gui.screens.Screen
 *///?}
 
 class ResultsScreen(parent: Screen?, name: String?) : BenchScreen("MineBench results", parent) {
@@ -172,8 +172,7 @@ class ResultsScreen(parent: Screen?, name: String?) : BenchScreen("MineBench res
     }
 
     private fun hardware(result: BenchmarkResult): String {
-        @Suppress("UNCHECKED_CAST")
-        val gpu = (result.system["gpu"] as? Map<String, Any?>)?.get("renderer") ?: "unknown GPU"
+        val gpu = (result.system["gpu"] as? Map<*, *>)?.get("renderer") ?: "unknown GPU"
         val cpu = result.system["cpu"] ?: "unknown CPU"
         return "$cpu  |  $gpu"
     }

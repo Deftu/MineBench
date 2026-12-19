@@ -15,7 +15,7 @@ import net.fabricmc.loader.api.FabricLoader
 object Suites {
     const val DEFAULT_ID = "minebench:default"
 
-    private val suites = LinkedHashMap<String, BenchmarkSuite>()
+    private val registered = LinkedHashMap<String, BenchmarkSuite>()
     private val owners = HashMap<String, String>()
     private val infoSources = ArrayList<Pair<String, SystemInfoSource>>()
 
@@ -24,12 +24,12 @@ object Suites {
     var all: List<BenchmarkSuite> = emptyList()
         private set
 
-    operator fun get(id: String): BenchmarkSuite? = suites[id]
+    operator fun get(id: String): BenchmarkSuite? = registered[id]
 
     fun owner(id: String): String? = owners[id]
 
     fun load(scenes: SceneLibrary?) {
-        suites.clear()
+        registered.clear()
         listeners.clear()
         infoSources.clear()
         all = emptyList()
@@ -75,13 +75,13 @@ object Suites {
     }
 
     private fun add(suite: BenchmarkSuite, modId: String) {
-        if (suite.id in suites) {
+        if (suite.id in registered) {
             MineBench.LOGGER.error("{} tried to register the suite {}, which {} already registered", modId, suite.id, owners[suite.id])
             return
         }
-        suites[suite.id] = suite
+        registered[suite.id] = suite
         owners[suite.id] = modId
-        all = suites.values.toList()
+        all = registered.values.toList()
     }
 
     private fun builtIn(scenes: SceneLibrary): BenchmarkSuite {

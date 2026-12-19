@@ -2,7 +2,8 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
 plugins {
-    id("org.jetbrains.kotlin.jvm")
+    kotlin("jvm")
+    id("org.polyfrost.quality")
     `java-library`
     `maven-publish`
 }
@@ -10,10 +11,6 @@ plugins {
 group = "dev.deftu"
 version = "0.1.0"
 base.archivesName = "minebench-api"
-
-repositories {
-    mavenCentral()
-}
 
 java {
     withSourcesJar()

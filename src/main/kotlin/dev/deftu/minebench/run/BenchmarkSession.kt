@@ -103,6 +103,7 @@ object BenchmarkSession {
     private var timers: ArrayList<CaseTimer>? = null
     private var caseSettings: List<Pair<Knob, Any>>? = null
     private val gate = ReadyGate()
+
     @Volatile
     private var sceneContext: RunSceneContext? = null
     private var path: FlightPath? = null
@@ -325,24 +326,7 @@ object BenchmarkSession {
 
             Step.WORLD_SETUP -> if (serverDone(elapsed)) nextRun(now)
 
-            Step.RUN_SETUP -> {
-                val task = serverTask
-                if (task != null) {
-                    if (!task.isDone) {
-                        if (elapsed > SERVER_TIMEOUT_NS) throw IllegalStateException("The integrated server stopped answering")
-                        return
-                    }
-                    serverTask = null
-                    val error = runCatching { task.get() }.exceptionOrNull()
-                    if (error != null) {
-                        val cause = error.cause ?: error
-                        MineBench.LOGGER.error("Scene setup of case {} failed", currentCase()?.id, cause)
-                        stopCase(CaseStatus.FAILED, "The scene setup failed: ${message(cause)}", now)
-                        return
-                    }
-                }
-                if (!checkStop(now)) enter(Step.WAIT_BUILT, now)
-            }
+            Step.RUN_SETUP -> finishRunSetup(now, elapsed)
 
             Step.WAIT_BUILT -> {
                 if (screenOpened() || checkStop(now)) return
@@ -350,7 +334,7 @@ object BenchmarkSession {
                     nextHookTick = now
                     Platform.clearToasts()
                     if (SystemInfo.glVram() == null) vram = SystemInfo.nvidiaVram()
-                    val state = current!!
+                    val state = checkNotNull(current)
                     val timing = state.case.timing
                     gate.reset(seconds(state.timing.warmUpSeconds), seconds(timing.settleSeconds), seconds(timing.readyTimeoutSeconds))
                     warmUpStart = now
@@ -361,8 +345,8 @@ object BenchmarkSession {
             Step.WARM_UP -> {
                 if (screenOpened()) return
                 tickHook(now)
-                val state = current!!
-                val context = caseContext!!
+                val state = checkNotNull(current)
+                val context = checkNotNull(caseContext)
                 if (!gate.isReady) {
                     val ready = try {
                         state.case.isReady(context)
@@ -387,7 +371,7 @@ object BenchmarkSession {
                 if (checkStop(now)) return
                 val t = (now - measureStart) / 1e9
                 path?.sample(t, pose)
-                if (t >= current!!.timing.measureSeconds) endMeasure(now)
+                if (t >= checkNotNull(current).timing.measureSeconds) endMeasure(now)
             }
 
             Step.RUN_CLEANUP -> {
@@ -399,6 +383,25 @@ object BenchmarkSession {
 
             Step.FINISH -> finish(null)
         }
+    }
+
+    private fun finishRunSetup(now: Long, elapsed: Long) {
+        val task = serverTask
+        if (task != null) {
+            if (!task.isDone) {
+                check(elapsed <= SERVER_TIMEOUT_NS) { "The integrated server stopped answering" }
+                return
+            }
+            serverTask = null
+            val error = runCatching { task.get() }.exceptionOrNull()
+            if (error != null) {
+                val cause = error.cause ?: error
+                MineBench.LOGGER.error("Scene setup of case {} failed", currentCase()?.id, cause)
+                stopCase(CaseStatus.FAILED, "The scene setup failed: ${message(cause)}", now)
+                return
+            }
+        }
+        if (!checkStop(now)) enter(Step.WAIT_BUILT, now)
     }
 
     private fun nextRun(now: Long) {
@@ -420,10 +423,10 @@ object BenchmarkSession {
         timers = state.metrics.timers
         path = if (scene.mode == SceneMode.FLIGHT) state.path ?: scenes.path(scene.flightPath) else null
         when (scene.mode) {
-            SceneMode.FLIGHT -> path!!.sample(0.0, pose)
+            SceneMode.FLIGHT -> checkNotNull(path).sample(0.0, pose)
             SceneMode.STATIC_TERRAIN -> copy(scenes.staticPose)
             SceneMode.SKY -> copy(scenes.skyPose)
-            SceneMode.FIXED -> scene.position!!.let { pose.set(it.x, it.y, it.z, it.yaw, it.pitch) }
+            SceneMode.FIXED -> checkNotNull(scene.position).let { pose.set(it.x, it.y, it.z, it.yaw, it.pitch) }
         }
         posing = true
         caseSettings = case.settings?.let { VideoSettings.applyCase(it) }
@@ -469,7 +472,7 @@ object BenchmarkSession {
         gpuSamples.reset()
         GpuTimer.discard()
         GpuTimer.samples = gpuSamples
-        current!!.metrics.resetAll()
+        checkNotNull(current).metrics.resetAll()
         focusLost = false
         frameIndex = 0
         val runtime = Runtime.getRuntime()
@@ -484,7 +487,7 @@ object BenchmarkSession {
 
     private fun endMeasure(now: Long) {
         val run = schedule[runIndex]
-        val state = current!!
+        val state = checkNotNull(current)
         Spark.record(state.metrics)
         recording = false
         val runtime = Runtime.getRuntime()
@@ -588,7 +591,7 @@ object BenchmarkSession {
     private fun serverDone(elapsed: Long): Boolean {
         val task = serverTask ?: return true
         if (!task.isDone) {
-            if (elapsed > SERVER_TIMEOUT_NS) throw IllegalStateException("The integrated server stopped answering")
+            check(elapsed <= SERVER_TIMEOUT_NS) { "The integrated server stopped answering" }
             return false
         }
         serverTask = null
@@ -622,8 +625,8 @@ object BenchmarkSession {
         val state = scheduledState()
         if (state != null && step != Step.FINISH && state.stopStatus == null) state.error = reason
         if (step == Step.WARM_UP || step == Step.MEASURE || step == Step.WAIT_BUILT || step == Step.RUN_SETUP) {
-            runCatching { cleanupCase(System.nanoTime()) }
-            runCatching { serverTask?.get(5, TimeUnit.SECONDS) }
+            val _ = runCatching { cleanupCase(System.nanoTime()) }
+            val _ = runCatching { serverTask?.get(5, TimeUnit.SECONDS) }
         }
         finish(reason, status, quitting)
     }
@@ -636,9 +639,11 @@ object BenchmarkSession {
         snapshot = null
         if (restore != null) {
             runCatching { VideoSettings.restore(restore) }.onFailure { MineBench.LOGGER.error("Couldn't restore video settings", it) }
-            runCatching { VideoSettings.save() }
+            val _ = runCatching { VideoSettings.save() }
         }
-        for (state in states) runCatching { state.metrics.close() }
+        for (state in states) {
+            val _ = runCatching { state.metrics.close() }
+        }
         val result = buildResult(aborted, abortStatus)
         for (case in result.cases) {
             val state = states.firstOrNull { it.case.id == case.id } ?: continue
@@ -656,7 +661,9 @@ object BenchmarkSession {
         }
         saving = true
         publishStatus()
-        if (Platform.inWorld) runCatching { Platform.leaveWorld() }
+        if (Platform.inWorld) {
+            val _ = runCatching { Platform.leaveWorld() }
+        }
         Platform.setScreen(Platform.titleScreen())
         CompletableFuture.supplyAsync { save(result) }.thenAccept { name ->
             Platform.executeOnClient {

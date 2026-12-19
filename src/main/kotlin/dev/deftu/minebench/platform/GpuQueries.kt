@@ -138,7 +138,7 @@ class GpuQueries(private val spans: Int) {
 
     private fun timestamp(index: Int) {
         //? if >=26.2 {
-        RenderSystem.getDevice().createCommandEncoder().writeTimestamp(pool!!, index)
+        RenderSystem.getDevice().createCommandEncoder().writeTimestamp(checkNotNull(pool), index)
         //?} else {
         /*GL33.glQueryCounter(queries[index], GL33.GL_TIMESTAMP)
         *///?}
@@ -147,7 +147,7 @@ class GpuQueries(private val spans: Int) {
     private fun result(start: Int): Long {
         //? if >=26.2 {
         // The 26.2+ query pool only hands out OptionalLong results; there is no allocation-free read.
-        val pool = pool!!
+        val pool = checkNotNull(pool)
         val end = pool.getValue(start + 1)
         if (!end.isPresent) return -1
         val begin = pool.getValue(start)

@@ -1,0 +1,14 @@
+classTweaker v1 official
+
+#? if >=1.21 {
+accessible field net/minecraft/client/multiplayer/ClientLevel lightUpdateQueue Ljava/util/Deque;
+#?} else {
+#accessible field net/minecraft/client/renderer/LevelRenderer dirtyChunks Ljava/util/Set;
+#accessible field net/minecraft/client/renderer/LevelRenderer compiledChunks Ljava/util/List;
+#accessible field net/minecraft/client/renderer/LevelRenderer chunkRenderDispatcher Lnet/minecraft/client/render/world/ChunkRenderDispatcher;
+#accessible field net/minecraft/client/render/world/ChunkRenderDispatcher pendingTasks Ljava/util/concurrent/BlockingQueue;
+#accessible field net/minecraft/client/render/world/ChunkRenderDispatcher pendingUploads Ljava/util/Queue;
+#?}
+#? if >=26.4 {
+#accessible field net/minecraft/commands/CommandBox dispatcher Lcom/mojang/brigadier/CommandDispatcher;
+#?}

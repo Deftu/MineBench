@@ -7,6 +7,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.deftu.minebench.run.BenchmarkSession;
 import net.minecraft.client.Minecraft;
 import org.lwjgl.input.Mouse;
+import org.polyfrost.lint.annotations.AllowInjector;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -17,7 +18,7 @@ public class MinecraftMouseMixin {
         if (!BenchmarkSession.blocksMouse()) original.call();
     }
 
-    // Calls the original repeatedly on purpose: blocked events are drained here so the game's event loop never sees them.
+    @AllowInjector.OriginalCall(reason = "Drains blocked events here so the game's event loop never sees them.")
     @WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lorg/lwjgl/input/Mouse;next()Z", remap = false))
     private boolean minebench$skipBlockedEvents(Operation<Boolean> original) {
         boolean next = original.call();

@@ -7,6 +7,7 @@ object ResultCodec {
     fun toJson(result: BenchmarkResult): String = Json.write(toMap(result))
 
     fun fromJson(text: String): BenchmarkResult {
+        // JSON object keys are always strings.
         @Suppress("UNCHECKED_CAST")
         val root = Json.parse(text) as? Map<String, Any?> ?: throw IllegalArgumentException("Not a MineBench result")
         val schema = root.num("schema").toInt()
@@ -220,6 +221,7 @@ object ResultCodec {
 
     private fun readDistribution(d: Map<String, Any?>) = Distribution(d.num("count").toInt(), d.num("mean"), d.num("p50"), d.num("p95"), d.num("p99"), d.num("max"))
 
+    // JSON object keys are always strings.
     @Suppress("UNCHECKED_CAST")
     private fun Any?.asObj(): Map<String, Any?> = this as? Map<String, Any?> ?: emptyMap()
 

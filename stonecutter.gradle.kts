@@ -1,6 +1,13 @@
 plugins {
     id("dev.kikugie.stonecutter")
-    id("org.jetbrains.kotlin.jvm") version "2.4.20" apply false
+    id("org.polyfrost.mod.root")
 }
 
-stonecutter active "26.3" /* [SC] DO NOT EDIT */
+stonecutter active "26.3-fabric" /* [SC] DO NOT EDIT */
+
+polyfrost {
+    replacements {
+        classTweakerNamed()
+    }
+    format { ratchetFrom = "origin/main" }
+}

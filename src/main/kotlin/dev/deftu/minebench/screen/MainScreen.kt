@@ -19,7 +19,7 @@ import java.util.concurrent.TimeUnit
 //? if >=1.21 {
 import net.minecraft.client.gui.screens.Screen
 //?} else {
-/*import net.minecraft.client.gui.screen.Screen
+/*import net.minecraft.client.gui.screens.Screen
 *///?}
 
 private val DEFAULTS = RunOptions()
@@ -46,24 +46,21 @@ class MainScreen(parent: Screen?) : BenchScreen("MineBench", parent) {
         val right = width / 2 + 5
         var y = height / 2 - 30
 
-        lateinit var suiteButton: BenchButton
-        suiteButton = button(left, y, 310, 20, suiteLabel()) {
+        val suiteButton = button(left, y, 310, 20, suiteLabel()) {
             suiteIndex = (suiteIndex + 1) % suites.size
-            suiteButton.label(suiteLabel())
+            it.label(suiteLabel())
             updateCaseLine()
         }
         suiteButton.active = suites.size > 1
         y += 24
 
-        lateinit var settingsButton: BenchButton
-        settingsButton = button(left, y, 150, 20, settingsLabel()) {
+        button(left, y, 150, 20, settingsLabel()) {
             preset = !preset
-            settingsButton.label(settingsLabel())
+            it.label(settingsLabel())
         }
-        lateinit var optionsButton: BenchButton
-        optionsButton = button(right, y, 150, 20, optionsLabel()) {
+        button(right, y, 150, 20, optionsLabel()) {
             MineBenchConfig.optionsButton = !MineBenchConfig.optionsButton
-            optionsButton.label(optionsLabel())
+            it.label(optionsLabel())
         }
         y += 24
 
