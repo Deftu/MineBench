@@ -7,7 +7,7 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.level.block.state.BlockState
 //?} else {
 /*import net.minecraft.world.level.block.Block
-import net.minecraft.block.state.BlockState
+import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.core.BlockPos
 *///?}
 //? if >=1.21.11 {

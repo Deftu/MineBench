@@ -4,7 +4,7 @@ package dev.deftu.minebench.mixin.legacy;
 /*import dev.deftu.minebench.config.MineBenchConfig;
 import dev.deftu.minebench.screen.MineBenchScreens;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screen.menu.options.OptionsScreen;
+import net.minecraft.client.gui.screens.options.OptionsScreen;
 import net.minecraft.client.gui.components.Button;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

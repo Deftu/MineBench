@@ -25,7 +25,7 @@ object Camera {
         player.deltaMovement = Vec3.ZERO
         //?} else {
         /*val y = pose.y - player.getEyeHeight()
-        if (player.x != pose.x || player.y != y || player.z != pose.z) player.setPosition(pose.x, y, pose.z)
+        if (player.x != pose.x || player.y != y || player.z != pose.z) player.setPos(pose.x, y, pose.z)
         player.xo = pose.x
         player.yo = y
         player.zo = pose.z

@@ -240,7 +240,7 @@ object VideoSettings {
 
     private fun afterChanges() {
         //? if <1.21
-        /*Platform.mc.levelRenderer?.reload()*/
+        /*Platform.mc.levelRenderer?.allChanged()*/
     }
 
     fun apply(preset: Boolean): SettingsSnapshot {

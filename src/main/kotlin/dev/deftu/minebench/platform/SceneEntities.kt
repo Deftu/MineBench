@@ -9,7 +9,7 @@ import net.minecraft.world.entity.Mob
 //?} else {
 /*import net.minecraft.entity.Entities
 import net.minecraft.world.entity.Entity
-import net.minecraft.nbt.NbtCompound
+import net.minecraft.nbt.CompoundTag
 *///?}
 //? if >=1.21.11 {
 import net.minecraft.resources.Identifier
@@ -61,7 +61,7 @@ class SceneEntity(private val entity: Entity) : EntityHandle {
             entity.isSilent = true
             //?} else {
             /*val level = server.getWorld(0)
-            val tag = NbtCompound()
+            val tag = CompoundTag()
             tag.putString("id", type)
             tag.putByte("NoAI", 1)
             tag.putByte("Silent", 1)
