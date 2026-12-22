@@ -1,8 +1,7 @@
 package dev.deftu.minebench.mixin.legacy;
 
 //? if <1.21 {
-/*import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+/*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.deftu.minebench.run.BenchmarkSession;
 import net.minecraft.client.Minecraft;
@@ -10,12 +9,14 @@ import org.lwjgl.input.Mouse;
 import org.polyfrost.lint.annotations.AllowInjector;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(Minecraft.class)
+@Mixin(value = Minecraft.class, priority = 1100)
 public class MinecraftMouseMixin {
-    @WrapMethod(method = "lockMouse")
-    private void minebench$keepCursorFree(Operation<Void> original) {
-        if (!BenchmarkSession.blocksMouse()) original.call();
+    @Inject(method = "lockMouse", at = @At("HEAD"), cancellable = true)
+    private void minebench$keepCursorFree(CallbackInfo ci) {
+        if (BenchmarkSession.blocksMouse()) ci.cancel();
     }
 
     @AllowInjector.OriginalCall(reason = "Drains blocked events here so the game's event loop never sees them.")

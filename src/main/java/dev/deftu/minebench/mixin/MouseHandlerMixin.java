@@ -6,14 +6,17 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import dev.deftu.minebench.run.BenchmarkSession;
 import net.minecraft.client.MouseHandler;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 //? if >=1.21.11
 import net.minecraft.client.input.MouseButtonInfo;
 
-@Mixin(MouseHandler.class)
+@Mixin(value = MouseHandler.class, priority = 1100)
 public class MouseHandlerMixin {
-    @WrapMethod(method = "grabMouse")
-    private void minebench$keepCursorFree(Operation<Void> original) {
-        if (!BenchmarkSession.blocksMouse()) original.call();
+    @Inject(method = "grabMouse", at = @At("HEAD"), cancellable = true)
+    private void minebench$keepCursorFree(CallbackInfo ci) {
+        if (BenchmarkSession.blocksMouse()) ci.cancel();
     }
 
     //? if >=1.21.11 {

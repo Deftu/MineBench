@@ -1,17 +1,18 @@
 package dev.deftu.minebench.mixin.legacy;
 
 //? if <1.21 {
-/*import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import dev.deftu.minebench.command.MineBenchCommand;
+/*import dev.deftu.minebench.command.MineBenchCommand;
 import net.minecraft.client.player.LocalPlayer;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(LocalPlayer.class)
+@Mixin(value = LocalPlayer.class, priority = 1100)
 public abstract class LocalClientPlayerEntityMixin {
-    @WrapMethod(method = "sendChat")
-    private void minebench$runCommand(String message, Operation<Void> original) {
-        if (!message.startsWith("/") || !MineBenchCommand.run(message)) original.call(message);
+    @Inject(method = "sendChat", at = @At("HEAD"), cancellable = true)
+    private void minebench$runCommand(String message, CallbackInfo ci) {
+        if (message.startsWith("/") && MineBenchCommand.run(message)) ci.cancel();
     }
 }
 *///?}
