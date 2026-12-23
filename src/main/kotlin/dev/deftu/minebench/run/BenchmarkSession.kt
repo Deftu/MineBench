@@ -74,9 +74,10 @@ object BenchmarkSession {
     @Volatile
     private var mouseEnabled = true
 
-    private lateinit var suite: BenchmarkSuite
-    private lateinit var options: RunOptions
-    private lateinit var scenes: SceneLibrary
+    private var plan: Plan? = null
+    private val suite: BenchmarkSuite get() = currentPlan().suite
+    private val options: RunOptions get() = currentPlan().options
+    private val scenes: SceneLibrary get() = currentPlan().scenes
     private var step = Step.OPEN_WORLD
     private var stepStart = 0L
 
@@ -142,9 +143,7 @@ object BenchmarkSession {
         if (active || saving) return "A benchmark is already running."
         if (!BundledWorld.available) return "This MineBench build has no bundled world."
         if (Platform.inWorld) Platform.leaveWorld()
-        this.suite = suite
-        this.options = options
-        scenes = BundledWorld.scenes()
+        plan = Plan(suite, options, BundledWorld.scenes())
         states = suite.cases.mapIndexed { index, case -> CaseState(index, case, options.timing(case)) }
         reports.clear()
         globalWarnings = LinkedHashSet()
@@ -247,6 +246,8 @@ object BenchmarkSession {
     fun onGameStop() {
         if (active) abort("The game was closed during the benchmark.", CaseStatus.CANCELLED, quitting = true)
     }
+
+    private fun currentPlan(): Plan = checkNotNull(plan) { "No benchmark has been started" }
 
     private fun currentCase(): BenchmarkCase? = scheduledState()?.case
 
@@ -738,4 +739,6 @@ object BenchmarkSession {
             referenceCase = suite.referenceCase,
         )
     }
+
+    private class Plan(val suite: BenchmarkSuite, val options: RunOptions, val scenes: SceneLibrary)
 }

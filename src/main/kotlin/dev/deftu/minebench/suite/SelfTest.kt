@@ -100,18 +100,17 @@ object SelfTest {
         override val timing: CaseTiming = CaseTiming.builder().warmUpSeconds(1.0).measureSeconds(3.0).repeats(2).settleSeconds(1.0).build()
 
         private var firstPoll = 0L
-        private lateinit var frames: Metric
-        private lateinit var work: Metric
-        private lateinit var cpu: FrameTimer
-        private lateinit var gpu: FrameTimer
+        private var probes: Probes? = null
         private var sink = 0.0
 
         override fun setup(context: CaseContext) {
             firstPoll = 0L
-            frames = context.metric(MetricSpec.builder("frames", "Frames seen").kind(MetricKind.COUNTER).decimals(0).build())
-            work = context.metric(MetricSpec.builder("work", "Work result").direction(MetricDirection.HIGHER_IS_BETTER).decimals(1).build())
-            cpu = context.cpuTimer("cpu_work", "CPU work")
-            gpu = context.gpuTimer("gpu_empty", "Empty GPU span")
+            probes = Probes(
+                frames = context.metric(MetricSpec.builder("frames", "Frames seen").kind(MetricKind.COUNTER).decimals(0).build()),
+                work = context.metric(MetricSpec.builder("work", "Work result").direction(MetricDirection.HIGHER_IS_BETTER).decimals(1).build()),
+                cpu = context.cpuTimer("cpu_work", "CPU work"),
+                gpu = context.gpuTimer("gpu_empty", "Empty GPU span"),
+            )
             context.note("repeat", context.repeat.toString())
             context.warn("This is a self-test warning.")
         }
@@ -123,16 +122,19 @@ object SelfTest {
         }
 
         override fun onFrame(context: CaseContext) {
-            frames.record(1.0)
-            cpu.begin()
+            val probes = checkNotNull(probes) { "The case wasn't set up" }
+            probes.frames.record(1.0)
+            probes.cpu.begin()
             var x = sink
             for (i in 0 until 2000) x += Math.sqrt(i + x)
             sink = x % 1000
-            cpu.end()
-            gpu.begin()
-            gpu.end()
-            work.record(sink)
+            probes.cpu.end()
+            probes.gpu.begin()
+            probes.gpu.end()
+            probes.work.record(sink)
         }
+
+        private class Probes(val frames: Metric, val work: Metric, val cpu: FrameTimer, val gpu: FrameTimer)
     }
 
     private object SkipAfterFrames : CaseCallback {
