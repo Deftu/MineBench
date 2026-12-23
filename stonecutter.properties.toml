@@ -6,6 +6,7 @@ mod.description = "A repeatable FPS benchmark for Minecraft. Every run uses the 
 
 publish.modrinth = "xOqdRaTD"
 publish.curseforge = "1881513"
+publish.github = "Deftu/MineBench"
 
 ["1.21.1"]
 mod.mc_compat = ">=1.21 <=1.21.1"
